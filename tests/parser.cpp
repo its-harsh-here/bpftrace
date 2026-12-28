@@ -3123,6 +3123,15 @@ TEST(Parser, config)
                                 AssignConfigVarStatement("zoop", "a") }))
            .WithProbe(Probe({ "begin" }, {})));
 
+  // These are only valid, or only keep their type, with quotes.
+  for (const std::string value :
+       { "GPL v2", "Dual BSD/GPL", "", "32", "true" }) {
+    test("config = { blah = \"" + value + "\"; } begin {}",
+         Program()
+             .WithConfig(Config({ AssignConfigVarStatement("blah", value) }))
+             .WithProbe(Probe({ "begin" }, {})));
+  }
+
   test("config = {} begin {}",
        Program().WithConfig(Config({})).WithProbe(Probe({ "begin" }, {})));
 
