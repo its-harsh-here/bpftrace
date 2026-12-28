@@ -968,6 +968,19 @@ Buffer Formatter::visit(AssignVarStatement& assignment)
   return buffer.append(std::move(expr), 0, align).text(";");
 }
 
+// Check whether a config string can be written without quotes, i.e. whether it
+// parses as an identifier and not as a boolean or an integer.
+static bool is_bare_config_value(const std::string& s)
+{
+  if (s.empty() || std::isdigit(static_cast<unsigned char>(s[0])) ||
+      s == "true" || s == "false") {
+    return false;
+  }
+  return std::ranges::all_of(s, [](unsigned char c) {
+    return std::isalnum(c) || c == '_';
+  });
+}
+
 Buffer Formatter::visit(AssignConfigVarStatement& assignment)
 {
   return Buffer()
@@ -987,11 +1000,10 @@ Buffer Formatter::visit(AssignConfigVarStatement& assignment)
             } else if constexpr (std::is_same_v<T, std::string>) {
               // Prefer to use a naked identifier for the configuration,
               // it is rare that we need actual string paths.
-              auto escaped = escape(v);
-              if (escaped == v) {
+              if (is_bare_config_value(v)) {
                 return Buffer().text(v);
               } else {
-                return Buffer().text("\"" + escaped + "\"");
+                return Buffer().text("\"" + escape(v) + "\"");
               }
             }
           },
