@@ -103,6 +103,8 @@ and this project adheres to
   - [#5507](https://github.com/bpftrace/bpftrace/pull/5507)
 - Fix block comments that closed with a strip of stars (e.g., `****/`), which caused the rest of the file to be treated as a single comment.
   - [#5535](https://github.com/bpftrace/bpftrace/pull/5535)
+- Evaluate the first operand of the short ternary (`a ?: b`) only once.
+  - [#5544](https://github.com/bpftrace/bpftrace/issues/5544)
 #### Security
 #### Docs
 #### Tools
