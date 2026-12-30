@@ -105,6 +105,8 @@ and this project adheres to
   - [#5535](https://github.com/bpftrace/bpftrace/pull/5535)
 - Evaluate the first operand of the short ternary (`a ?: b`) only once.
   - [#5547](https://github.com/bpftrace/bpftrace/pull/5547)
+- Fix a crash when formatting some long lines that end in a call without arguments, e.g. `@x[...] = count();`.
+  - [#5561](https://github.com/bpftrace/bpftrace/pull/5561)
 #### Security
 #### Docs
 #### Tools

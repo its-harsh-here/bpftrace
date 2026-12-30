@@ -1303,6 +1303,18 @@ TEST(Parser, call_function)
   test("kprobe:sys_open { myfunc() }",
        Program().WithProbe(Probe({ "kprobe:sys_open" },
                                  { ExprStatement(Call("myfunc", {})) })));
+
+  // calls without arguments that end around the maximum line width
+  for (size_t len = 70; len <= 90; len++) {
+    const std::string name(len, 'f');
+    test("begin { " + name + "() }",
+         Program().WithProbe(
+             Probe({ "begin" }, { ExprStatement(Call(name, {})) })));
+    test("begin { @" + name + " = count(); }",
+         Program().WithProbe(Probe({ "begin" },
+                                   { AssignScalarMapStatement(
+                                       Map("@" + name), Call("count", {})) })));
+  }
 }
 
 TEST(Parser, call_kaddr)
