@@ -184,3 +184,31 @@ test:ternary_empty_2nd_operand_promoted
   }
 }
 
+macro if_no_semicolon(@m)
+{
+  if (pid) {
+    @m++
+  }
+}
+
+test:if_no_semicolon
+{
+  @if_no_semicolon = 0;
+  if (pid) {
+    @if_no_semicolon++
+  }
+  if (!pid) {
+    @if_no_semicolon++
+  } else if (pid) {
+    @if_no_semicolon++
+  }
+  if (pid) {
+    @if_no_semicolon++
+  } else {
+    print(1)
+  }
+  if_no_semicolon(@if_no_semicolon);
+  if (@if_no_semicolon != 4) {
+    return 1;
+  }
+}
